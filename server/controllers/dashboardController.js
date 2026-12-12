@@ -253,7 +253,6 @@ export const getDashboardStats = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to load dashboard statistics.",
-      error: error.message
     });
   }
 };

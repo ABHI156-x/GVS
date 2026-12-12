@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 
 import connectDB from "./config/db.js";
 
+import { startSubscriptionStatusJob } from "./utils/subscriptionStatusJob.js";
 import authRoutes from "./routes/authRoutes.js";
 import branchRoutes from "./routes/branchRoutes.js";
 import memberRoutes from "./routes/memberRoutes.js";
@@ -36,6 +37,21 @@ for (const envKey of requiredEnvVars) {
     process.exit(1);
   }
 }
+const secretKeys = [
+  "JWT_ACCESS_SECRET",
+  "JWT_REFRESH_SECRET"
+];
+
+for (const secretKey of secretKeys) {
+  const secret = process.env[secretKey];
+
+  if (typeof secret !== "string" || secret.length < 32) {
+    console.error(
+      `${secretKey} must contain at least 32 characters.`
+    );
+    process.exit(1);
+  }
+}
 
 const allowedOrigins = process.env.CLIENT_URL.split(",")
   .map((origin) => origin.trim())
@@ -55,8 +71,9 @@ app.use(
       if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
-
-      return callback(new Error("Origin not allowed by CORS"));
+        const error = new Error("Origin not allowed by CORS");
+        error.statusCode = 403;
+        return callback(error);
     },
     credentials: true,
   })
@@ -97,6 +114,7 @@ const PORT = process.env.PORT || 5000;
 const startServer = async () => {
   try {
     await connectDB();
+    startSubscriptionStatusJob();
 
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);

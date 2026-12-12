@@ -118,7 +118,6 @@ export const createStaff = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to create staff account.",
-      error: error.message
     });
   }
 };
@@ -170,7 +169,6 @@ export const getStaff = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to fetch staff.",
-      error: error.message
     });
   }
 };
@@ -218,7 +216,6 @@ export const getStaffById = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to fetch staff member.",
-      error: error.message
     });
   }
 };
@@ -301,7 +298,6 @@ export const updateStaffStatus = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to update staff status.",
-      error: error.message
     });
   }
 };

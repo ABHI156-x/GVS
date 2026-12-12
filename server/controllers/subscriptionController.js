@@ -172,6 +172,7 @@ const createSubscription = async (req, res, isRenewal = false) => {
 
     if (isRenewal && previousSubscription) {
       startDate = new Date(previousSubscription.endDate);
+      startDate.setUTCHours(0,0,0,0);
       startDate.setUTCDate(startDate.getUTCDate() + 1);
 
       previousSubscriptionId = previousSubscription._id;
@@ -182,6 +183,7 @@ const createSubscription = async (req, res, isRenewal = false) => {
       plan.durationValue,
       plan.durationUnit
     );
+    endDate.setUTCHours(23,59,59,999);
 
     const subscription = await Subscription.create({
       memberId: member._id,
@@ -230,7 +232,6 @@ const createSubscription = async (req, res, isRenewal = false) => {
     return res.status(500).json({
       success: false,
       message: "Failed to create subscription.",
-      error: error.message
     });
   }
 };
@@ -296,7 +297,6 @@ export const getSubscriptions = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Failed to fetch subscriptions.",
-      error: error.message
     });
   }
 };
@@ -339,7 +339,6 @@ export const getSubscriptionById = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Failed to fetch subscription.",
-      error: error.message
     });
   }
 };

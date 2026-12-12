@@ -95,7 +95,6 @@ export const createNotification = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to create notification.",
-      error: error.message
     });
   }
 };
@@ -143,7 +142,6 @@ export const getMyNotifications = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to fetch notifications.",
-      error: error.message
     });
   }
 };
@@ -199,7 +197,6 @@ export const markNotificationRead = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to update notification.",
-      error: error.message
     });
   }
 };

@@ -31,7 +31,6 @@ export const getMyProfile = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to load member profile.",
-      error: error.message
     });
   }
 };
@@ -114,7 +113,6 @@ export const updateMyProfile = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to update profile.",
-      error: error.message
     });
   }
 };
@@ -147,7 +145,6 @@ export const getMySubscriptions = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to load memberships.",
-      error: error.message
     });
   }
 };
@@ -197,7 +194,6 @@ export const getMyAttendance = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to load attendance history.",
-      error: error.message
     });
   }
 };
@@ -247,7 +243,6 @@ export const getMyPayments = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to load payment history.",
-      error: error.message
     });
   }
 };

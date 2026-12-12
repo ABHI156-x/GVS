@@ -134,20 +134,27 @@ export const getMembers = async (req, res) => {
       filter.branchId = req.user.branchId;
     }
 
-    if (req.query.status) {
-      filter.status = req.query.status;
-    }
+    if (typeof req.query.status === "string" && req.query.status) {
+  filter.status = req.query.status;
+}
 
-    if (req.query.search) {
-      const search = req.query.search.trim();
+if (
+  typeof req.query.search === "string" &&
+  req.query.search.trim()
+) {
+  // Escape regex special characters and limit input length.
+  const search = req.query.search
+    .trim()
+    .slice(0, 100)
+    .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-      filter.$or = [
-        { firstName: { $regex: search, $options: "i" } },
-        { lastName: { $regex: search, $options: "i" } },
-        { memberId: { $regex: search, $options: "i" } },
-        { phone: { $regex: search, $options: "i" } }
-      ];
-    }
+  filter.$or = [
+    { firstName: { $regex: search, $options: "i" } },
+    { lastName: { $regex: search, $options: "i" } },
+    { memberId: { $regex: search, $options: "i" } },
+    { phone: { $regex: search, $options: "i" } }
+  ];
+}
 
     const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
     const limit = Math.min(

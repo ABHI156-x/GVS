@@ -129,7 +129,6 @@ export const createMemberAccount = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to create member account.",
-      error: error.message
     });
   }
 };

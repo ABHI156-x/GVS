@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import Member from "../models/Member.js";
+import User from "../models/User.js";
 import Branch from "../models/Branch.js";
 import Subscription from "../models/Subscription.js";
 import BranchTransfer from "../models/BranchTransfer.js";
@@ -106,10 +107,31 @@ export const transferMember = async (req, res) => {
 
       await newTransfer.save({ session });
 
-      member.branchId = targetBranch._id;
+            member.branchId = targetBranch._id;
       await member.save({ session });
 
+      // Keep the linked member login account in the same branch.
+      if (member.userId) {
+        const linkedUserUpdate = await User.updateOne(
+          {
+            _id: member.userId,
+            role: "member"
+          },
+          {
+            $set: {
+              branchId: targetBranch._id
+            }
+          },
+          { session }
+        );
+
+        if (linkedUserUpdate.matchedCount !== 1) {
+          throw new Error("Linked member account could not be updated.");
+        }
+      }
+
       transfer = newTransfer;
+      
     });
 
     await createAuditLog({

@@ -138,7 +138,6 @@ export const recordAttendance = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Failed to record attendance.",
-      error: error.message
     });
   }
 };
@@ -255,7 +254,6 @@ export const getAttendance = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Failed to fetch attendance.",
-      error: error.message
     });
   }
 };
@@ -309,7 +307,6 @@ export const getMemberAttendance = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Failed to fetch member attendance.",
-      error: error.message
     });
   }
 };

@@ -156,7 +156,6 @@ export const getReports = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to generate report.",
-      error: error.message
     });
   }
 };

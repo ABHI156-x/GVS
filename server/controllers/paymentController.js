@@ -198,7 +198,6 @@ export const recordPayment = async (req, res) => {
       message: error.statusCode
         ? error.message
         : "Failed to record payment.",
-      error: error.statusCode ? undefined : error.message
     });
   } finally {
     await session.endSession();
@@ -273,7 +272,6 @@ export const getPayments = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Failed to fetch payments.",
-      error: error.message
     });
   }
 };
@@ -318,7 +316,6 @@ export const getPaymentById = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Failed to fetch payment details.",
-      error: error.message
     });
   }
 };

@@ -98,7 +98,6 @@ export const getAuditLogs = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to fetch audit logs.",
-      error: error.message
     });
   }
 };
